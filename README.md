@@ -9,17 +9,6 @@ Code, experiments, and write-ups for the four assignments in Georgia Tech's CS76
 | **UL** | Unsupervised Learning | Clustering and dimensionality reduction on the same data | Clusters follow a health-burden gradient, not the 5 classes |
 | **RL** | Reinforcement Learning | Blackjack-v1 and CartPole-v1 | Representation matters more than the algorithm |
 
-## Repository layout
-
-```
-.
-├── sl/
-├── ol/
-├── ul/
-├── rl/
-└── README.md
-```
-<!-- TODO: adjust to your actual folders; list main scripts and the report PDFs -->
 
 ## Shared dataset (SL, OL, UL)
 
@@ -79,27 +68,9 @@ All experiments ran on a MacBook Pro (Apple M4 Pro, 24 GB).
 | matplotlib | 3.11.2 (OL, UL) |
 | SciPy | 1.18.1 (UL) |
 
-RL also uses Gymnasium and SciPy. Exact RL versions and the CartPole bin edges are listed in `REPRO`.
+RL also uses Gymnasium and SciPy.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install torch scikit-learn numpy pandas matplotlib scipy gymnasium
-```
-<!-- TODO: replace with `pip install -r requirements.txt` if you add one -->
 
-## Reproducing results
-
-- **Data splits:** seed 40 everywhere.
-- **SL:** single seed (40).
-- **OL / UL:** model seeds 0-4 (initialization and batch order). OL tuning uses seed 100 so tuning never reuses evaluation seeds.
-- **RL:** seeds 40-44. Held-out evaluation seeds are offset by 10,000.
-- **Reproducibility caveat:** CartPole TD and DQN results are not bit-reproducible across hardware, because the chaotic dynamics amplify floating-point differences. DP and Blackjack results are identical across machines.
-
-```bash
-# TODO: one run command per report, e.g.
-python sl/nn_pt_report.py
-```
 
 ## Author
 
